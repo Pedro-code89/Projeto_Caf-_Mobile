@@ -90,11 +90,25 @@ main {
 }
 
 .status-offline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 10px 16px;
-  background: var(--cor-offline-fundo);
-  color: var(--cor-offline-texto);
-  text-align: center;
-  font-size: 0.85rem;
+  background: var(--cor-perigo);
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.icone-offline {
+  font-size: 1.1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .status-offline {
+    color: #2b1410;
+  }
 }
 
 /* ---------- Filtros de categoria ---------- */

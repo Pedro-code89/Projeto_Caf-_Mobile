@@ -1,5 +1,6 @@
 // ==========================================================
 // pwa.js - Dia 5: Service Worker, instalação e compartilhamento
+// Dia 6: faixa "Você está offline"
 // ==========================================================
 
 // ---------- 1. Registrar o Service Worker ----------
@@ -52,15 +53,27 @@ window.addEventListener("appinstalled", function () {
   mostrarAviso("☕ Café Mobile instalado!");
 });
 
-// O aviso também ajuda a conferir o teste sem conexão.
-function atualizarConexao() {
-  document.querySelector("#status-offline").hidden = navigator.onLine;
-}
-window.addEventListener("online", atualizarConexao);
-window.addEventListener("offline", atualizarConexao);
-atualizarConexao();
+// ---------- 3. Faixa "Você está offline" (Dia 6) ----------
+// navigator.onLine diz se o aparelho tem conexão (true/false).
+// Os eventos "online" e "offline" avisam na hora que a conexão muda.
+const faixaOffline = document.querySelector("#status-offline");
 
-// ---------- 3. Compartilhar (Web Share API) ----------
+function atualizarStatusRede() {
+  faixaOffline.hidden = navigator.onLine;
+}
+
+window.addEventListener("offline", function () {
+  atualizarStatusRede();
+});
+
+window.addEventListener("online", function () {
+  atualizarStatusRede();
+  mostrarAviso("✅ Você voltou a ficar online");
+});
+
+atualizarStatusRede(); // checa assim que o app abre
+
+// ---------- 4. Compartilhar (Web Share API) ----------
 // Abre a janela nativa de compartilhamento do celular (WhatsApp, e-mail...)
 
 function montarResumoPedido() {
